@@ -1,0 +1,114 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Rossby Quote</title>
+<style>
+  @page { size: Letter; margin: 0; }
+  :root { --navy:#23286C; --purple:#4A2E80; --gold:#CBA96A; --cream:#F7F3EC; --slate:#2F3441; --line:#E4DCCB; --muted:#6B6F7B; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: Arial, Helvetica, sans-serif; color: var(--slate); background: #fff; }
+  .page { width: 8.5in; height: 11in; padding: 0.5in 0.6in 0.45in; position: relative; }
+  .sample { position: absolute; top: .32in; right: .6in; font-size: 7.5pt; letter-spacing: .12em; color: #C96B4B; font-weight: 700; border: 1px solid #C96B4B; border-radius: 3px; padding: 2px 6px; }
+  .logo { height: 30px; display: block; }
+  .eyebrow { margin-top: 18px; font-size: 8pt; font-weight: 700; letter-spacing: .28em; color: var(--gold); }
+  h1 { font-size: 24pt; color: var(--navy); margin-top: 4px; padding-bottom: 10px; border-bottom: 2px solid var(--gold); }
+  .meta { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin: 12px 0 16px; }
+  .meta div { font-size: 8.5pt; color: var(--slate); }
+  .meta b { display: block; font-size: 6.5pt; letter-spacing: .14em; color: var(--muted); margin-bottom: 3px; }
+  .grid { display: grid; grid-template-columns: 1.55fr 1fr; gap: 16px; }
+  .card { background: var(--cream); border: 1px solid var(--line); border-left: 4px solid var(--gold); border-radius: 10px; padding: 12px 16px; margin-bottom: 10px; }
+  .card .hd { display: flex; justify-content: space-between; align-items: baseline; }
+  .card .num { color: var(--gold); font-weight: 700; font-size: 9.5pt; margin-right: 8px; }
+  .card .lbl { color: var(--purple); font-weight: 700; font-size: 10pt; letter-spacing: .12em; }
+  .card .amt { color: var(--navy); font-weight: 700; font-size: 14pt; }
+  .card .amt small { font-size: 8pt; color: var(--muted); font-weight: 400; }
+  .card p { font-size: 8.5pt; line-height: 1.45; margin-top: 6px; }
+  .calc { display: flex; justify-content: space-between; font-size: 8.5pt; margin-top: 7px; padding-top: 7px; border-top: 1px solid var(--line); }
+  .calc span:last-child { font-weight: 700; color: var(--navy); }
+  .disc { color: var(--purple) !important; }
+  .total { background: var(--navy); color: #fff; border-radius: 12px; padding: 18px 18px 16px; }
+  .total .k { font-size: 7pt; letter-spacing: .2em; color: var(--gold); font-weight: 700; }
+  .total .big { font-size: 26pt; font-weight: 700; margin-top: 4px; }
+  .total .big small { font-size: 10pt; font-weight: 400; opacity: .85; }
+  .total .row { display: flex; justify-content: space-between; font-size: 9pt; margin-top: 10px; padding-top: 9px; border-top: 1px solid rgba(255,255,255,.18); }
+  .pill { display: inline-block; margin-top: 12px; background: var(--gold); color: var(--navy); font-size: 7.5pt; font-weight: 700; letter-spacing: .08em; border-radius: 20px; padding: 4px 10px; }
+  .side { border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; margin-top: 12px; }
+  .side h3 { font-size: 7.5pt; letter-spacing: .18em; color: var(--purple); margin-bottom: 8px; }
+  .side li { list-style: none; font-size: 8.5pt; padding: 3px 0 3px 18px; position: relative; }
+  .side li::before { content: "✓"; position: absolute; left: 0; color: var(--gold); font-weight: 700; }
+  .terms { margin-top: 6px; font-size: 7.8pt; line-height: 1.5; color: var(--muted); }
+  .terms b { color: var(--navy); }
+  .accept { display: grid; grid-template-columns: 1.4fr 1fr .8fr 1.1fr; gap: 14px; align-items: end; margin-top: 16px; padding-top: 14px; border-top: 2px solid var(--gold); }
+  .accept .f { border-bottom: 1px solid var(--slate); height: 26px; }
+  .accept .f + b { display: block; font-size: 6.5pt; letter-spacing: .14em; color: var(--muted); margin-top: 4px; }
+  .btn { background: var(--purple); color: #fff; text-align: center; border-radius: 8px; padding: 10px 0; font-weight: 700; font-size: 9pt; letter-spacing: .06em; }
+  .foot { position: absolute; bottom: .3in; left: .6in; right: .6in; display: flex; justify-content: space-between; font-size: 7pt; color: var(--muted); border-top: 1px solid var(--line); padding-top: 6px; }
+</style></head>
+<body><div class="page">
+  <div class="sample">SAMPLE · DESIGN MOCKUP</div>
+  <img class="logo" src="data:image/png;base64,__LOGO__" alt="Rossby">
+  <div class="eyebrow">QUOTE · 2027 PARTNERSHIP</div>
+  <h1>The Rivlin Group PC</h1>
+  <div class="meta">
+    <div><b>PREPARED FOR</b>Joshua Rivlin</div>
+    <div><b>QUOTE #</b>Q-2027-0001</div>
+    <div><b>ISSUED</b>12/01/2026</div>
+    <div><b>VALID UNTIL</b>12/31/2026</div>
+    <div><b>SERVICE STARTS</b>01/01/2027</div>
+  </div>
+
+  <div class="grid">
+    <div>
+      <div class="card">
+        <div class="hd"><div><span class="num">01</span><span class="lbl">PLATFORM ACCESS</span></div><div class="amt">$1,666.66 <small>/mo</small></div></div>
+        <p>Firm access to the Rossby RIA platform, including Books &amp; Records, Supervisory Teams, Communications Surveillance &amp; Archiving, and Annual Supervisory visits.</p>
+        <div class="calc"><span>Firm Access Fee · 1 × $2,083.33</span><span>$2,083.33</span></div>
+        <div class="calc"><span class="disc">Partner discount (20%)</span><span class="disc">−$416.67</span></div>
+      </div>
+      <div class="card">
+        <div class="hd"><div><span class="num">02</span><span class="lbl">DATA USAGE</span></div><div class="amt">$569.60 <small>/mo</small></div></div>
+        <p>Technology stack support and connections, billed per supervised account. Rates are graduated: each rate applies only to the accounts within its band.</p>
+        <div class="calc"><span>Accounts 1–100 · 89 × $8.00</span><span>$712.00</span></div>
+        <div class="calc"><span class="disc">Partner discount (20%)</span><span class="disc">−$142.40</span></div>
+      </div>
+      <div class="card">
+        <div class="hd"><div><span class="num">03</span><span class="lbl">ADDITIONAL ADVISORS</span></div><div class="amt">$500.00 <small>/mo</small></div></div>
+        <p>Each licensed person in the office beyond the practice lead.</p>
+        <div class="calc"><span>1–3 advisor tier · 1 × $625.00</span><span>$625.00</span></div>
+        <div class="calc"><span class="disc">Partner discount (20%)</span><span class="disc">−$125.00</span></div>
+      </div>
+    </div>
+
+    <div>
+      <div class="total">
+        <div class="k">MONTHLY INVESTMENT</div>
+        <div class="big">$2,736.26 <small>/ month</small></div>
+        <div class="row"><span>Term</span><span>12 months</span></div>
+        <div class="row"><span>Annual total</span><span>$32,835.12</span></div>
+        <div class="row"><span>List price, before discount</span><span>$3,420.33/mo</span></div>
+        <div class="pill">20% PARTNER DISCOUNT APPLIED</div>
+      </div>
+      <div class="side">
+        <h3>WHAT'S INCLUDED</h3>
+        <ul>
+          <li>Books &amp; Records</li>
+          <li>Supervisory Teams</li>
+          <li>Communications Surveillance &amp; Archiving</li>
+          <li>Annual Supervisory Visit</li>
+          <li>Technology stack support &amp; connections</li>
+        </ul>
+      </div>
+      <div class="side">
+        <h3>TERMS</h3>
+        <div class="terms">Pricing per <b>Schedule A</b> of the Investment Adviser Representative Service Agreement (Ver. 1.1.27); any special terms per <b>Schedule B</b>. Billed monthly by ACH. Card and ACH processing fees are the responsibility of the firm. Accounts and licensed advisors are reviewed annually or on change.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="accept">
+    <div><div class="f"></div><b>SIGNATURE</b></div>
+    <div><div class="f"></div><b>NAME</b></div>
+    <div><div class="f"></div><b>DATE</b></div>
+    <div class="btn">ACCEPT &amp; PAY BY ACH</div>
+  </div>
+
+  <div class="foot"><span>Rossby Financial, L.L.C. · 2412 Irwin St, Melbourne FL 32901</span><span>Questions? Contact [NAME] · [PHONE / EMAIL]</span></div>
+</div></body></html>
