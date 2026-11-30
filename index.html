@@ -456,42 +456,6 @@
   .rossby-logo img { height: 28px; width: auto; display: block; }
   .hero-banner .rossby-logo img { height: 36px; }
 
-  /* ── MODE TABS (Hybrid vs RIA-Only) ── */
-  .mode-tabs {
-    display: flex;
-    justify-content: center;
-    align-items: stretch;
-    gap: 4px;
-    background: var(--surface);
-    border-bottom: 1px solid var(--line);
-    padding: 0 16px;
-  }
-  .mode-tab {
-    background: transparent;
-    border: none;
-    padding: 14px 26px;
-    font-family: inherit;
-    font-size: 0.85rem;
-    font-weight: 700;
-    letter-spacing: 0.02em;
-    color: var(--ink-2);
-    border-bottom: 2px solid transparent;
-    margin-bottom: -1px;
-    cursor: pointer;
-    transition: color 0.15s, border-color 0.15s;
-    white-space: nowrap;
-  }
-  .mode-tab:hover { color: var(--brand-purple); }
-  .mode-tab:focus { outline: none; color: var(--brand-purple); }
-  .mode-tab.active {
-    color: var(--brand-purple);
-    border-bottom-color: var(--brand-purple);
-  }
-  body[data-mode="ria"] .hybrid-only { display: none; }
-  @media (max-width: 540px) {
-    .mode-tab { padding: 12px 14px; font-size: 0.78rem; }
-  }
-
   /* ── PRICING-EXPLAINED CARD ── */
   .pricing-card { margin-bottom: 20px; }
   .pricing-card .card-head {
@@ -568,7 +532,6 @@
   .vc-custom-opts { display: flex; flex-wrap: wrap; gap: 8px; }
   .vc-custom-opts label { display: grid; gap: 3px; flex: 1 1 110px; min-width: 0; font-size: 0.68rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-3); }
   .vc-custom-opts input[type="text"] { width: 100%; min-width: 0; }
-  .vc-custom-opts label.vc-line-wrap { flex-basis: 170px; }
   @media (max-width: 540px) {
     .vc-grid { grid-template-columns: 1.2fr 1.15fr 0.8fr; gap: 8px; }
     .vc-grid input[type="text"] { padding: 8px; font-size: 0.82rem; }
@@ -589,7 +552,10 @@
     background: none; color: var(--brand-purple); font: inherit; font-size: 0.82rem; font-weight: 700; cursor: pointer;
   }
   .vc-add:hover { border-color: var(--brand-purple); }
-  body[data-mode="hybrid"] .ria-only { display: none; }
+  [hidden] { display: none !important; }
+  #fc_list .input-dollar, #fc_custom .input-dollar { justify-self: end; width: 100%; max-width: 200px; }
+  #fc_list .input-dollar input, #fc_custom .input-dollar input { width: 100%; }
+  .fc-group .fr-hint { text-transform: none; letter-spacing: 0; font-weight: 400; }
   .fc-group { margin-top: 14px; padding-bottom: 4px; font-size: 0.68rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--brand-purple); border-bottom: 1px solid var(--line); }
   .fc-tag { display: block; margin-top: 2px; font-size: 0.68rem; font-weight: 700; color: var(--ok-dark); }
   .fc-custom-row input.fc-name { width: 100%; min-width: 0; text-align: left; }
@@ -847,7 +813,7 @@
   .gt-total { border-top-color: var(--brand-gold); }
 </style>
 </head>
-<body data-mode="hybrid">
+<body>
 
 <!-- ══ HEADER ══ -->
 <div class="site-header no-print">
@@ -871,19 +837,13 @@
   <h1>Advisor Profitability Calculator</h1>
   <p>Compare your current cost structure against Rossby — all values annualized</p>
 </div>
-<nav class="mode-tabs no-print" role="tablist" aria-label="Advisor practice type">
-  <button type="button" class="mode-tab active" data-mode="hybrid" role="tab" aria-selected="true">Hybrid Advisor (BD + RIA)</button>
-  <button type="button" class="mode-tab" data-mode="ria" role="tab" aria-selected="false">RIA-Only</button>
-</nav>
 <div class="disclosure-inline">For illustrative and informational purposes only. This calculator does not constitute an offer, agreement, or guarantee of services. For Advisor Use Only — not intended for end clients. This calculator should not be used as a basis for determining client-level fees and costs.</div>
 
 <!-- ══ PAGE CONTENT ══ -->
 <div class="page" id="calculator">
   <div class="two-col">
 
-    <!-- ═══ ROW 1: Step 1 (left) → Step 2 (right) ═══ -->
-
-    <!-- Step 1: Core Inputs -->
+    <!-- Step 1: Your practice -->
     <div>
       <div class="section-label">Step 1 &mdash; Your Practice</div>
       <div class="card">
@@ -894,7 +854,7 @@
             <input type="text" id="firmName" value="Sample Firm" style="text-align:left;">
           </div>
           <div class="fr">
-            <div class="fr-label"><span id="gdcLabel">Gross Dealer Concession (GDC)</span><span class="fr-hint" id="gdcHint">Annual GDC in dollars</span></div>
+            <div class="fr-label">Annual Revenue<span class="fr-hint">Your GDC, or total fees if you run your own RIA</span></div>
             <span class="input-dollar"><input type="text" inputmode="decimal" id="gdc" data-raw="650000" value="$650,000.00" min="0"></span>
           </div>
           <div class="fr">
@@ -906,46 +866,18 @@
             <span class="input-dollar"><input type="text" inputmode="decimal" id="assets" data-raw="85000000" value="$85,000,000.00" min="0"></span>
           </div>
           <div class="fr">
-            <div class="fr-label">Licensed People<span class="fr-hint">Including the owner (additional advisor fees apply per person beyond the first)</span></div>
+            <div class="fr-label">Licensed People<span class="fr-hint">Including you</span></div>
             <input type="text" inputmode="numeric" id="licensedPeople" data-raw="1" data-type="num" value="1" min="1">
           </div>
         </div>
       </div>
     </div>
 
-    <!-- Step 2: Revenue Mix -->
+    <!-- Step 2: Costs that grow with revenue and assets -->
     <div>
-      <div class="section-label">Step 2 &mdash; Revenue Mix</div>
+      <div class="section-label">Step 2 &mdash; What You Pay Today</div>
       <div class="card">
-        <div class="card-head" id="mixCardHead">What % of GDC comes from each line?</div>
-        <div class="card-body">
-          <div class="gt-head c3">
-            <div>Revenue Type</div>
-            <div style="text-align:right;" id="mixPctHeader">% of GDC</div>
-            <div style="text-align:right;">Revenue ($)</div>
-          </div>
-          <div class="gt-row c3 hybrid-only"><div>Commissions</div><input type="text" inputmode="decimal" id="mix_comm" data-raw="10" data-type="pct" value="10%" min="0" max="100"><div class="cv" id="rev_comm"></div></div>
-          <div class="gt-row c3"><div>Advisory Fees</div><input type="text" inputmode="decimal" id="mix_adv" data-raw="80" data-type="pct" value="80%" min="0" max="100"><div class="cv" id="rev_adv"></div></div>
-          <div class="gt-row c3"><div>Financial Planning</div><input type="text" inputmode="decimal" id="mix_fp" data-raw="0" data-type="pct" value="0%" min="0" max="100"><div class="cv" id="rev_fp"></div></div>
-          <div class="gt-row c3 hybrid-only"><div>Misc Commissions</div><input type="text" inputmode="decimal" id="mix_misc" data-raw="0" data-type="pct" value="0%" min="0" max="100"><div class="cv" id="rev_misc"></div></div>
-          <div class="gt-row c3"><div>Insurance</div><input type="text" inputmode="decimal" id="mix_ins" data-raw="10" data-type="pct" value="10%" min="0" max="100"><div class="cv" id="rev_ins"></div></div>
-          <div class="gt-total c3">
-            <div>Total</div>
-            <div class="cv" id="mixTotal"></div>
-            <div class="cv" id="revTotal"></div>
-          </div>
-          <div id="mixCheck" class="badge ok"></div>
-        </div>
-      </div>
-    </div>
-
-    <!-- ═══ ROW 2: Step 3 (left) → Step 4 (right) ═══ -->
-
-    <!-- Step 3: Costs that grow with your business (read-only, built from Step 1) -->
-    <div>
-      <div class="section-label">Step 3 &mdash; Costs That Grow With You</div>
-      <div class="card">
-        <div class="card-head">What comes out of your revenue today</div>
+        <div class="card-head">Costs that grow with your business</div>
         <div class="card-body">
           <div class="gt-head vc-grid">
             <div>Cost</div>
@@ -953,7 +885,7 @@
             <div style="text-align:right;">Per Year</div>
           </div>
           <div class="gt-row vc-grid">
-            <div>Payout rate<span class="fr-hint" id="vc_keepHint"></span></div>
+            <div>Payout rate<span class="fr-hint">Use 100% if you run your own RIA</span></div>
             <input type="text" inputmode="decimal" id="payout" data-raw="90" data-type="pct" value="90%" min="0" max="100" aria-label="Payout rate">
             <div class="cv" id="vc_keep"></div>
           </div>
@@ -963,7 +895,7 @@
             <div class="cv" id="vc_platform"></div>
           </div>
           <div class="gt-row vc-grid">
-            <div>Technology fee<span class="fr-hint">Flat $ per year; you keep paying this at Rossby</span></div>
+            <div>Technology fee<span class="fr-hint">Flat $ per year</span></div>
             <input type="text" inputmode="decimal" id="techFee" data-raw="1300" value="$1,300.00" min="0" aria-label="Technology fee">
             <div class="cv" id="techFeeDisplay"></div>
           </div>
@@ -973,105 +905,64 @@
             <div class="cv" id="eoDisplay"></div>
           </div>
           <div id="vc_custom"></div>
-          <button type="button" class="vc-add no-print" id="vc_addBtn">+ Add a variable cost</button>
+          <button type="button" class="vc-add no-print" id="vc_addBtn">+ Add a cost</button>
           <div class="gt-total vc-grid">
             <div>Total<span class="fr-hint" id="vc_pctHint"></span></div>
             <div></div>
             <div class="cv" id="totalVarCosts"></div>
           </div>
-          <div class="sub-head">Attributed to each revenue line</div>
-          <div class="gt-head c4">
-            <div>Revenue Line</div>
-            <div style="text-align:right;">Revenue</div>
-            <div style="text-align:right;">Var Cost</div>
-            <div style="text-align:right;">Contribution</div>
-          </div>
-          <div class="gt-row c4 hybrid-only"><div>Commissions</div><div class="cv" id="vrev_comm"></div><div class="cv" id="vcd_comm"></div><div class="cv"><span id="cont_comm"></span><span class="fr-hint" id="cm_comm"></span></div></div>
-          <div class="gt-row c4"><div>Advisory Fees</div><div class="cv" id="vrev_adv"></div><div class="cv" id="vcd_adv"></div><div class="cv"><span id="cont_adv"></span><span class="fr-hint" id="cm_adv"></span></div></div>
-          <div class="gt-row c4"><div>Financial Planning</div><div class="cv" id="vrev_fp"></div><div class="cv" id="vcd_fp"></div><div class="cv"><span id="cont_fp"></span><span class="fr-hint" id="cm_fp"></span></div></div>
-          <div class="gt-row c4 hybrid-only"><div>Misc Commissions</div><div class="cv" id="vrev_misc"></div><div class="cv" id="vcd_misc"></div><div class="cv"><span id="cont_misc"></span><span class="fr-hint" id="cm_misc"></span></div></div>
-          <div class="gt-row c4"><div>Insurance</div><div class="cv" id="vrev_ins"></div><div class="cv" id="vcd_ins"></div><div class="cv"><span id="cont_ins"></span><span class="fr-hint" id="cm_ins"></span></div></div>
-          <div class="gt-total c4">
-            <div>Total</div>
-            <div class="cv" id="vrevTotal"></div>
-            <div class="cv" id="varCostTotal"></div>
-            <div class="cv"><span id="contTotal"></span><span class="fr-hint" id="cmTotal"></span></div>
-          </div>
-          <p class="pricing-note" id="cvpEmpty" hidden>Enter revenue and a revenue mix to see costs by line.</p>
-          <p class="pricing-note">Payout, technology and E&amp;O costs are shared across revenue lines by revenue; the platform fee on assets is charged to Advisory Fees. Added costs go to the line you choose. Rent, staff and other overhead go in Step 4.</p>
         </div>
       </div>
     </div>
 
-    <!-- Step 4: Fixed Costs -->
-    <div>
-      <div class="section-label">Step 4 &mdash; Fixed Costs</div>
+    <!-- Step 3: Overhead -->
+    <div class="full">
+      <div class="section-label">Step 3 &mdash; Overhead</div>
       <div class="card">
-        <div class="card-head">Annual Overhead</div>
+        <div class="card-head">Annual overhead</div>
         <div class="card-body">
           <div class="gt-head c2">
             <div>Expense</div>
             <div style="text-align:right;">Annual Cost ($)</div>
           </div>
           <div id="fc_list">
-          <div class="fc-group ria-only">Compliance &amp; regulatory</div>
-          <div class="gt-row c2 ria-only"><div>CCO / outsourced compliance<span class="fc-tag">Covered by Rossby</span></div><span class="input-dollar"><input type="text" inputmode="decimal" id="fc_compliance" class="fc-input" data-raw="40000" value="$40,000.00" min="0" data-covered="1"></span></div>
-          <div class="gt-row c2 ria-only"><div>Firm registration &amp; ADV filings<span class="fc-tag">Covered by Rossby</span></div><span class="input-dollar"><input type="text" inputmode="decimal" id="fc_registration" class="fc-input" data-raw="800" value="$800.00" min="0" data-covered="1"></span></div>
-          <div class="gt-row c2 ria-only"><div>IAR licensing fees<span class="fr-hint">Individual state &amp; IARD fees; passed through at Rossby</span></div><span class="input-dollar"><input type="text" inputmode="decimal" id="fc_iar" class="fc-input" data-raw="200" value="$200.00" min="0"></span></div>
-          <div class="gt-row c2 ria-only"><div>Email, social &amp; text archiving<span class="fc-tag">Covered by Rossby</span></div><span class="input-dollar"><input type="text" inputmode="decimal" id="fc_archiving" class="fc-input" data-raw="7500" value="$7,500.00" min="0" data-covered="1"></span></div>
-          <div class="gt-row c2 ria-only"><div>Cybersecurity program</div><span class="input-dollar"><input type="text" inputmode="decimal" id="fc_cyber" class="fc-input" data-raw="6000" value="$6,000.00" min="0"></span></div>
-          <div class="fc-group ria-only">Technology</div>
-          <div class="gt-row c2 ria-only"><div>Portfolio management &amp; reporting<span class="fc-tag">Covered by Rossby</span></div><span class="input-dollar"><input type="text" inputmode="decimal" id="fc_portfolio" class="fc-input" data-raw="20000" value="$20,000.00" min="0" data-covered="1"></span></div>
+          <div class="gt-row c2"><div>Office rent</div><span class="input-dollar"><input type="text" inputmode="decimal" id="fc_rent" class="fc-input" data-raw="18000" value="$18,000.00" min="0"></span></div>
+          <div class="gt-row c2"><div>Staff / assistant support</div><span class="input-dollar"><input type="text" inputmode="decimal" id="fc_assistant" class="fc-input" data-raw="30000" value="$30,000.00" min="0"></span></div>
           <div class="gt-row c2"><div>CRM</div><span class="input-dollar"><input type="text" inputmode="decimal" id="fc_crm" class="fc-input" data-raw="4000" value="$4,000.00" min="0"></span></div>
-          <div class="gt-row c2"><div><span class="hybrid-only">Financial Planning Software</span><span class="ria-only">Financial planning software</span></div><span class="input-dollar"><input type="text" inputmode="decimal" id="fc_planning" class="fc-input" data-raw="5000" value="$5,000.00" min="0"></span></div>
-          <div class="gt-row c2"><div><span class="hybrid-only">Risk Profiling</span><span class="ria-only">Risk profiling</span></div><span class="input-dollar"><input type="text" inputmode="decimal" id="fc_risk" class="fc-input" data-raw="5000" value="$5,000.00" min="0"></span></div>
-          <div class="gt-row c2 ria-only"><div>Billing software<span class="fc-tag">Covered by Rossby</span></div><span class="input-dollar"><input type="text" inputmode="decimal" id="fc_billing" class="fc-input" data-raw="3000" value="$3,000.00" min="0" data-covered="1"></span></div>
-          <div class="gt-row c2 ria-only"><div>E-signature<span class="fc-tag">Covered by Rossby</span></div><span class="input-dollar"><input type="text" inputmode="decimal" id="fc_esign" class="fc-input" data-raw="1000" value="$1,000.00" min="0" data-covered="1"></span></div>
-          <div class="gt-row c2 ria-only"><div>Research / model subscriptions</div><span class="input-dollar"><input type="text" inputmode="decimal" id="fc_research" class="fc-input" data-raw="0" value="$0.00" min="0"></span></div>
-          <div class="fc-group ria-only">Insurance</div>
-          <div class="gt-row c2 ria-only"><div>Cyber liability insurance</div><span class="input-dollar"><input type="text" inputmode="decimal" id="fc_cyberins" class="fc-input" data-raw="1500" value="$1,500.00" min="0"></span></div>
-          <div class="gt-row c2 ria-only"><div>Fidelity bond</div><span class="input-dollar"><input type="text" inputmode="decimal" id="fc_bond" class="fc-input" data-raw="500" value="$500.00" min="0"></span></div>
-          <div class="gt-row c2 ria-only"><div>Additional insurance coverage</div><span class="input-dollar"><input type="text" inputmode="decimal" id="fc_gl" class="fc-input" data-raw="0" value="$0.00" min="0"></span></div>
-          <div class="fc-group ria-only">Professional fees</div>
-          <div class="gt-row c2 ria-only"><div>Legal</div><span class="input-dollar"><input type="text" inputmode="decimal" id="fc_legal" class="fc-input" data-raw="0" value="$0.00" min="0"></span></div>
-          <div class="gt-row c2 ria-only"><div>Accounting / CPA</div><span class="input-dollar"><input type="text" inputmode="decimal" id="fc_accounting" class="fc-input" data-raw="0" value="$0.00" min="0"></span></div>
-          <div class="gt-row c2 ria-only"><div>Custody audit<span class="fc-tag">Covered by Rossby</span></div><span class="input-dollar"><input type="text" inputmode="decimal" id="fc_audit" class="fc-input" data-raw="0" value="$0.00" min="0" data-covered="1"></span></div>
-          <div class="fc-group ria-only">Office &amp; staff</div>
-          <div class="gt-row c2"><div><span class="hybrid-only">Office Rent</span><span class="ria-only">Office rent</span></div><span class="input-dollar"><input type="text" inputmode="decimal" id="fc_rent" class="fc-input" data-raw="18000" value="$18,000.00" min="0"></span></div>
-          <div class="gt-row c2"><div><span class="hybrid-only">Assistant Support</span><span class="ria-only">Operations / assistant staff</span></div><span class="input-dollar"><input type="text" inputmode="decimal" id="fc_assistant" class="fc-input" data-raw="30000" value="$30,000.00" min="0"></span></div>
-          <div class="gt-row c2 ria-only"><div>Payroll taxes &amp; benefits</div><span class="input-dollar"><input type="text" inputmode="decimal" id="fc_payroll" class="fc-input" data-raw="0" value="$0.00" min="0"></span></div>
-          <div class="fc-group ria-only">Marketing</div>
-          <div class="gt-row c2 ria-only"><div>Website</div><span class="input-dollar"><input type="text" inputmode="decimal" id="fc_website" class="fc-input" data-raw="0" value="$0.00" min="0"></span></div>
+          <div class="gt-row c2"><div>Financial planning software</div><span class="input-dollar"><input type="text" inputmode="decimal" id="fc_planning" class="fc-input" data-raw="5000" value="$5,000.00" min="0"></span></div>
+          <div class="gt-row c2"><div>Risk profiling</div><span class="input-dollar"><input type="text" inputmode="decimal" id="fc_risk" class="fc-input" data-raw="5000" value="$5,000.00" min="0"></span></div>
           <div class="gt-row c2"><div>Marketing</div><span class="input-dollar"><input type="text" inputmode="decimal" id="fc_marketing" class="fc-input" data-raw="10000" value="$10,000.00" min="0"></span></div>
-          <div class="gt-row c2 ria-only"><div>Marketing compliance review<span class="fc-tag">Covered by Rossby</span></div><span class="input-dollar"><input type="text" inputmode="decimal" id="fc_mktreview" class="fc-input" data-raw="0" value="$0.00" min="0" data-covered="1"></span></div>
-          <div class="fc-group ria-only">Other</div>
-          <div class="gt-row c2"><div>Other</div><span class="input-dollar"><input type="text" inputmode="decimal" id="fc_other" class="fc-input" data-raw="0" data-blank="1" value="" placeholder="$0.00" min="0"></span></div>
+          <div class="gt-row c2"><div>Other</div><span class="input-dollar"><input type="text" inputmode="decimal" id="fc_other" class="fc-input" data-raw="0" value="" data-blank="1" placeholder="$0.00" min="0"></span></div>
+          <div class="fc-group">Compliance &amp; tech you pay for directly<span class="fr-hint">Leave at $0 if your broker-dealer provides these</span></div>
+          <div class="gt-row c2"><div>CCO / outsourced compliance<span class="fc-tag">Covered by Rossby</span></div><span class="input-dollar"><input type="text" inputmode="decimal" id="fc_compliance" class="fc-input" data-raw="0" value="$0.00" min="0" data-covered="1"></span></div>
+          <div class="gt-row c2"><div>Firm registration &amp; ADV filings<span class="fc-tag">Covered by Rossby</span></div><span class="input-dollar"><input type="text" inputmode="decimal" id="fc_registration" class="fc-input" data-raw="0" value="$0.00" min="0" data-covered="1"></span></div>
+          <div class="gt-row c2"><div>Email, social &amp; text archiving<span class="fc-tag">Covered by Rossby</span></div><span class="input-dollar"><input type="text" inputmode="decimal" id="fc_archiving" class="fc-input" data-raw="0" value="$0.00" min="0" data-covered="1"></span></div>
+          <div class="gt-row c2"><div>Portfolio management &amp; reporting<span class="fc-tag">Covered by Rossby</span></div><span class="input-dollar"><input type="text" inputmode="decimal" id="fc_portfolio" class="fc-input" data-raw="0" value="$0.00" min="0" data-covered="1"></span></div>
+          <div class="gt-row c2"><div>Billing software<span class="fc-tag">Covered by Rossby</span></div><span class="input-dollar"><input type="text" inputmode="decimal" id="fc_billing" class="fc-input" data-raw="0" value="$0.00" min="0" data-covered="1"></span></div>
+          <div class="gt-row c2"><div>E-signature<span class="fc-tag">Covered by Rossby</span></div><span class="input-dollar"><input type="text" inputmode="decimal" id="fc_esign" class="fc-input" data-raw="0" value="$0.00" min="0" data-covered="1"></span></div>
           </div>
           <div id="fc_custom"></div>
-          <button type="button" class="vc-add no-print" id="fc_addBtn">+ Add a fixed cost</button>
+          <button type="button" class="vc-add no-print" id="fc_addBtn">+ Add an overhead cost</button>
           <div class="gt-total c2">
-            <div>Total Fixed Costs</div>
+            <div>Total Overhead</div>
             <div class="cv" id="totalFixedCosts"></div>
           </div>
-          <div class="gt-row c2 fc-covered-row ria-only"><div>Covered by Rossby<span class="fr-hint">These drop off in the Rossby comparison</span></div><div class="cv" id="coveredFixedCosts"></div></div>
+          <div class="gt-row c2 fc-covered-row" id="coveredRow" hidden><div>Covered by Rossby<span class="fr-hint">These drop off in the Rossby comparison</span></div><div class="cv" id="coveredFixedCosts"></div></div>
         </div>
       </div>
     </div>
 
-    <!-- ═══ ROW 3: Results (full width) ═══ -->
-
-    <!-- Rossby Uplift Hero -->
+    <!-- Results -->
     <div class="full">
       <div class="section-label">Your Results</div>
       <div class="results-hero" id="resultsHero" style="margin-bottom:20px;">
-        <div class="rh-eyebrow">Annual Savings with Rossby</div>
+        <div class="rh-eyebrow" id="upliftEyebrow">Annual Savings with Rossby</div>
         <div class="rh-amount" id="upliftAmount"></div>
         <div class="rh-sub" id="upliftSub"></div>
         <div class="rh-firm" id="firmNameDisplay"></div>
       </div>
     </div>
 
-    <!-- Profit Comparison Chart -->
     <div class="full">
       <div class="card chart-card">
         <h3>Gross Profit Comparison</h3>
@@ -1088,7 +979,6 @@
       </div>
     </div>
 
-    <!-- Comparison: Current vs Rossby -->
     <div class="compare-card">
       <h3>Current Structure</h3>
       <div class="met"><div class="met-label">Total Revenue</div><div class="met-val" id="out_revenue"></div></div>
@@ -1101,9 +991,9 @@
       <h3>With Rossby <span class="rossby-pill">★ Rossby Advantage</span></h3>
       <div class="met"><div class="met-label">Total Revenue</div><div class="met-val" id="ros_revenue"></div></div>
       <div class="met"><div class="met-label">Rossby Cost</div><div class="met-val" id="ros_pricing"></div></div>
-      <div class="met"><div class="met-label">Gross Profit</div><div class="met-val" id="ros_profit"></div><span class="delta" id="profitDelta"></span></div>
-      <div class="met"><div class="met-label">Est. Net Revenue as a %</div><div class="met-val" id="ros_netPct"></div><span class="delta" id="netPctDelta"></span></div>
-      <div class="met"><div class="met-label">Payout Equivalent</div><div class="met-val" id="ros_payoutEq"></div><span class="delta" id="payoutEqDelta"></span><div class="met-note">The payout you would need today to match your profit with Rossby.</div><div class="met-note">It can exceed 100% because Rossby charges a fixed platform fee, not basis points on your clients&rsquo; assets.</div></div>
+      <div class="met"><div class="met-label">Gross Profit</div><div class="met-val" id="ros_profit"></div></div>
+      <div class="met"><div class="met-label">Est. Net Revenue as a %</div><div class="met-val" id="ros_netPct"></div></div>
+      <div class="met"><div class="met-label">Est. Gross Difference</div><div class="met-val" id="ros_netDiff"></div><span class="delta" id="netPctDelta"></span><div class="met-note" id="netDiffNote"></div></div>
     </div>
 
     <!-- Rossby Pricing — Explained -->
@@ -1124,9 +1014,9 @@
             <div class="pricing-line">
               <div class="pricing-label">
                 Data charges
-                <span class="pricing-sub"><span id="pricing_accts_count">250</span> accounts &times; $<span id="pricing_per_acct">6.30</span>/mo &times; 12</span>
+                <span class="pricing-sub"><span id="pricing_accts_count">250</span> accounts, graduated (avg $<span id="pricing_per_acct">7.25</span>/mo) &times; 12</span>
               </div>
-              <div class="pricing-value" id="pricing_accts_total">$18,900</div>
+              <div class="pricing-value" id="pricing_accts_total">$21,750</div>
             </div>
             <div class="pricing-line">
               <div class="pricing-label">
@@ -1137,10 +1027,10 @@
             </div>
             <div class="pricing-total">
               <div class="pricing-label">Annual total</div>
-              <div class="pricing-value" id="pricing_grand_total">$46,000</div>
+              <div class="pricing-value" id="pricing_grand_total">$46,750</div>
             </div>
-            <p class="pricing-note">Data charges per account per month: 0&ndash;100 accounts $7.70 &middot; 101&ndash;500 $6.30 &middot; 501&ndash;1,300 $5.20 &middot; 1,301+ negotiated. Your account count sets the rate for all accounts. Additional advisors: $7,500 each (offices of 2&ndash;3 people), $6,000 each from 4 people.</p>
-            <p class="pricing-note pricing-note-strong" id="pricing_negotiated" hidden>Pricing for 1,301+ accounts is negotiated. This estimate uses the $5.00 guide rate.</p>
+            <p class="pricing-note">Data charges per account per month, graduated: first 100 accounts $8.00 &middot; accounts 101&ndash;500 $6.75 &middot; 501&ndash;1,300 $5.50 &middot; 1,301+ negotiated. Each rate applies only to the accounts in its band. Additional advisors: $7,500 each (offices of 2&ndash;3 people), $6,000 each from 4 people.</p>
+            <p class="pricing-note pricing-note-strong" id="pricing_negotiated" hidden>Pricing for 1,301+ accounts is negotiated. This estimate uses $5.00 for accounts above 1,300.</p>
           </div>
           <div class="pricing-col pricing-coverage">
             <h4>What's included</h4>
@@ -1178,18 +1068,7 @@
       </div>
     </div>
 
-    <!-- Cost Detail Summary -->
     <div class="full">
-      <div class="card" style="margin-bottom:12px;">
-        <div class="card-footer" style="border-top:none;">
-          <div class="cf-item"><div class="cf-label">Base Variable Costs</div><div class="cf-value" id="det_baseVar"></div></div>
-          <div class="cf-item"><div class="cf-label">Total Variable Costs</div><div class="cf-value" id="det_totalVar"></div></div>
-          <div class="cf-item"><div class="cf-label">Total Fixed Costs</div><div class="cf-value" id="det_fixed"></div></div>
-          <div class="cf-item"><div class="cf-label">Contribution After Var Costs</div><div class="cf-value" id="det_contrib"></div></div>
-          <div class="cf-item"><div class="cf-label">Total Cost (Current)</div><div class="cf-value" id="det_totalCost"></div></div>
-        </div>
-      </div>
-
       <div class="actions-bar no-print">
         <button class="btn btn-dark" onclick="window.print()">
           <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
@@ -1216,26 +1095,24 @@ function fmtPct(n) { return (n * 100).toFixed(1) + '%'; }
 function fmtUSD(n) {
   return n.toLocaleString('en-US', { style: 'currency', currency: 'USD' });
 }
-function parseUSD(str) {
-  return parseFloat(String(str).replace(/[^0-9.\-]/g, '')) || 0;
-}
 function getDollarVal(id) {
   var el = document.getElementById(id);
   return el && el.dataset.raw !== undefined ? parseFloat(el.dataset.raw) || 0 : (+el.value || 0);
 }
 
-/* ── Rossby 2027 pricing (source: Rossby_Pricing_Sandbox_v4, Pricing tab) ──
+/* ── Rossby 2027 pricing (source of truth: "Rossby Pricing 2027 - Source of Truth" sheet, Pricing tab) ──
    Edit rates here only. Annual fee = base access fee
-   + all accounts x data charge x 12 + additional-person fees.
-   The tier an office reaches sets the rate for ALL of its accounts / people.
-   `from` values must go up row to row. */
+   + graduated data charges x 12 + additional-person fees.
+   Data charges are graduated: each band's rate applies only to the accounts
+   inside that band. The people tier an office reaches sets the fee for every
+   additional person. `from` values must go up row to row. */
 const ROSSBY_PRICING = {
   baseAccessFee: 25000,
-  /* $ per account per month, by account count */
+  /* $ per account per month, by band (graduated) */
   dataCharges: [
-    { from: 0,    rate: 7.70 },
-    { from: 101,  rate: 6.30 },
-    { from: 501,  rate: 5.20 },
+    { from: 1,    rate: 8.00 },
+    { from: 101,  rate: 6.75 },
+    { from: 501,  rate: 5.50 },
     { from: 1301, rate: 5.00 }   // 1,301+ is negotiated; $5.00 is the guide rate
   ],
   negotiatedFrom: 1301,
@@ -1251,7 +1128,15 @@ function tierRate(tiers, n) {
   tiers.forEach(t => { if (n >= t.from) rate = t.rate; });
   return rate;
 }
-function rossbyPerAccountRate(a) { return tierRate(ROSSBY_PRICING.dataCharges, a); }
+/* Monthly data charge: each band's rate applies only to the accounts in that band */
+function rossbyMonthlyDataCharge(a) {
+  const bands = ROSSBY_PRICING.dataCharges;
+  return bands.reduce((sum, band, i) => {
+    const upper = i + 1 < bands.length ? bands[i + 1].from - 1 : Infinity;
+    const inBand = Math.max(0, Math.min(a, upper) - band.from + 1);
+    return sum + inBand * band.rate;
+  }, 0);
+}
 function additionalAdvisorFee(p) { return tierRate(ROSSBY_PRICING.additionalPersonFees, p); }
 
 /* ── Safe DOM setter ── */
@@ -1264,21 +1149,16 @@ const checkSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" str
 const warnSvg  = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M12 9v4"/><circle cx="12" cy="17" r="0.5"/></svg>';
 
 /* ── Revenue/cost line keys ── */
-const LINE_KEYS = ['comm','adv','fp','misc','ins'];
-/* Visible keys in RIA-Only mode (commissions hidden; insurance kept for
-   IARs at RIAs who still write fixed insurance) */
-const RIA_KEYS = ['adv','fp','ins'];
-const LINE_NAMES = { comm:'Commissions', adv:'Advisory Fees', fp:'Financial Planning', misc:'Misc Commissions', ins:'Insurance' };
 
-/* ── Advisor-added variable costs (Step 3) ──
-   Each cost has a type that sets how it scales, and the revenue line it is
-   charged to ('all' = shared by revenue). */
+
+/* ── Advisor-added variable costs (Step 2) ──
+   Each cost has a type that sets how it scales. */
 const VC_TYPES = {
-  bps:   { label:'bps on assets',   rateType:'bps',    defaultLine:'adv' },
-  acct:  { label:'$ per account',   rateType:'dollar', defaultLine:'all' },
-  pct:   { label:'% of revenue',    rateType:'pct',    defaultLine:'all' },
-  trade: { label:'$ per trade',     rateType:'dollar', defaultLine:'adv' },
-  flat:  { label:'Flat $ per year', rateType:'dollar', defaultLine:'all' }
+  bps:   { label:'bps on assets',   rateType:'bps' },
+  acct:  { label:'$ per account',   rateType:'dollar' },
+  pct:   { label:'% of revenue',    rateType:'pct' },
+  trade: { label:'$ per trade',     rateType:'dollar' },
+  flat:  { label:'Flat $ per year', rateType:'dollar' }
 };
 let customCosts = [];
 let customFixed = [];
@@ -1289,7 +1169,7 @@ function customCostAmount(c, ctx) {
   switch (c.type) {
     case 'bps':   return ctx.assets * c.rate / 10000;
     case 'acct':  return ctx.accounts * c.rate;
-    case 'pct':   return (c.line === 'all' ? ctx.gdc : ctx.lineRev(c.line)) * c.rate / 100;
+    case 'pct':   return ctx.gdc * c.rate / 100;
     case 'trade': return c.trades * c.rate;
     default:      return c.rate;
   }
@@ -1314,14 +1194,9 @@ function setDelta(id, value, label) {
    MAIN RECALCULATION
    ══════════════════════════════════════════ */
 function recalc() {
-  /* Read mode (Hybrid keeps full BD + RIA logic; RIA-Only ignores commission lines) */
-  const mode = document.body.dataset.mode || 'hybrid';
-  const activeKeys = (mode === 'ria') ? RIA_KEYS : LINE_KEYS;
-
   /* Read core inputs */
   const gdc      = getDollarVal('gdc');
   const payout   = (parseFloat(document.getElementById('payout').dataset.raw) || 0) / 100;
-  const effectivePayout = payout;
   const accounts = parseFloat(document.getElementById('accounts').dataset.raw) || 0;
   const bps      = parseFloat(document.getElementById('bps').dataset.raw) || 0;
   const techFee  = getDollarVal('techFee');
@@ -1329,27 +1204,10 @@ function recalc() {
   const assets   = getDollarVal('assets');
   const people   = parseFloat(document.getElementById('licensedPeople').dataset.raw) || 1;
 
-  /* ── Revenue mix ── */
-  const mixes = LINE_KEYS.map(k => {
-    if (activeKeys.indexOf(k) === -1) return 0;
-    return (parseFloat(document.getElementById('mix_'+k).dataset.raw) || 0) / 100;
-  });
-  const revs  = mixes.map(m => gdc * m);
-  const revTotal = revs.reduce((a,b) => a+b, 0);
-  const mixTotalPct = mixes.reduce((a,b) => a+b, 0);
-
-  LINE_KEYS.forEach((k, i) => setText('rev_'+k, fmt(revs[i])));
-  setText('revTotal', fmt(revTotal));
-  setText('mixTotal', Math.round(mixTotalPct * 100) + '%');
-  setBadge('mixCheck', Math.abs(mixTotalPct - 1) <= 0.000001);
-
-  /* ── Costs that grow with the business (Step 3, read-only) ── */
-  const keepCost     = gdc * (1 - effectivePayout);
+  /* ── Costs that grow with the business (Step 2) ── */
+  const keepCost     = gdc * (1 - payout);
   const platformCost = assets * (bps / 10000);
   const vcdTotal     = keepCost + platformCost;
-  setText('vc_keepHint', mode === 'ria'
-    ? 'Standalone RIA: usually 100%. Firm costs go in Step 4'
-    : 'Your broker-dealer keeps ' + fmtPct(1 - effectivePayout));
   setText('vc_keep', fmt(keepCost));
   setText('vc_platformHint', bps + ' bps on ' + fmt(assets) + ' in assets');
   setText('vc_platform', fmt(platformCost));
@@ -1362,55 +1220,21 @@ function recalc() {
   setText('eoDisplay', fmt(eoCost));
 
   /* ── Advisor-added variable costs ── */
-  const lineRev = k => { const i = LINE_KEYS.indexOf(k); return i >= 0 ? revs[i] : 0; };
-  const customAmts = customCosts.map(c => {
-    /* A line hidden in this mode falls back to sharing by revenue */
-    const line = (c.line !== 'all' && activeKeys.indexOf(c.line) === -1) ? 'all' : c.line;
-    const amt = customCostAmount(Object.assign({}, c, { line: line }), { gdc, assets, accounts, lineRev });
+  const customTotal = customCosts.reduce((sum, c) => {
+    const amt = customCostAmount(c, { gdc, assets, accounts });
     setText('vc_amt_' + c.id, fmt(amt));
-    return { line: line, amt: amt };
-  });
-  const customTotal = customAmts.reduce((a, c) => a + c.amt, 0);
+    return sum + amt;
+  }, 0);
 
   /* ── Totals (Rossby's per-person fee is a Rossby cost only, not a current cost) ── */
   const totalVarCosts = vcdTotal + techFee + eoCost + customTotal;
   setText('totalVarCosts', fmt(totalVarCosts));
   setText('vc_pctHint', gdc > 0 ? fmtPct(totalVarCosts / gdc) + ' of revenue' : '');
 
-  /* ── CVP attribution by revenue line ──
-     Payout keep, tech and E&O follow each line's share of revenue; the
-     platform fee on assets belongs to Advisory Fees (spread by revenue if
-     there is no advisory revenue). Added costs go to the line chosen. */
-  const advIdx = LINE_KEYS.indexOf('adv');
-  const sharedCost = keepCost + techFee + eoCost
-    + customAmts.filter(c => c.line === 'all').reduce((a, c) => a + c.amt, 0);
-  const lineVar = revs.map((rev, i) => {
-    const share = revTotal > 0 ? rev / revTotal : 0;
-    const platformShare = revs[advIdx] > 0 ? (i === advIdx ? 1 : 0) : share;
-    const direct = customAmts.filter(c => c.line === LINE_KEYS[i]).reduce((a, c) => a + c.amt, 0);
-    return sharedCost * share + platformCost * platformShare + direct;
-  });
-  LINE_KEYS.forEach((k, i) => {
-    const cont = revs[i] - lineVar[i];
-    setText('vrev_'+k, fmt(revs[i]));
-    setText('vcd_'+k,  fmt(lineVar[i]));
-    setText('cont_'+k, fmt(cont));
-    setText('cm_'+k, revs[i] > 0 ? fmtPct(cont / revs[i]) + ' margin' : '');
-  });
-  const lineVarTotal = lineVar.reduce((a,b) => a+b, 0);
-  setText('vrevTotal', fmt(revTotal));
-  setText('varCostTotal', fmt(lineVarTotal));
-  setText('contTotal', fmt(revTotal - lineVarTotal));
-  document.getElementById('cvpEmpty').hidden = revTotal > 0;
-  setText('cmTotal', revTotal > 0 ? fmtPct((revTotal - lineVarTotal) / revTotal) + ' margin' : '');
-
-  const contAfterVar = gdc - totalVarCosts;
-
   /* ── Fixed costs ── */
-  /* Lines hidden in this mode don't count; covered lines drop off on the Rossby side */
+  /* Lines Rossby covers drop off on the Rossby side */
   let totalFixed = 0, coveredFixed = 0;
   document.querySelectorAll('#fc_list .fc-input').forEach(function(el) {
-    if (mode !== 'ria' && el.closest('.ria-only')) return;
     const v = parseFloat(el.dataset.raw) || 0;
     totalFixed += v;
     if (el.dataset.covered) coveredFixed += v;
@@ -1418,6 +1242,7 @@ function recalc() {
   customFixed.forEach(function(c) { totalFixed += c.amount; });
   setText('totalFixedCosts', fmt(totalFixed));
   setText('coveredFixedCosts', fmt(coveredFixed));
+  document.getElementById('coveredRow').hidden = coveredFixed <= 0;
 
   /* ── Section 4 outputs ── */
   const totalRev      = gdc;
@@ -1433,14 +1258,14 @@ function recalc() {
   setText('out_netPct', fmtPct(netPct));
 
   /* ── Section 5: Rossby ── */
-  const rRate         = rossbyPerAccountRate(accounts);
   const baseFee        = ROSSBY_PRICING.baseAccessFee;
-  const perAcctAnnual  = accounts * rRate * 12;
+  const perAcctAnnual  = rossbyMonthlyDataCharge(accounts) * 12;
+  const avgRate        = accounts > 0 ? perAcctAnnual / 12 / accounts : 0;
   const advisorPortion = additional * advisorRate;
   const rossbyPricing  = baseFee + perAcctAnnual + advisorPortion;
   const rossbyFixed   = totalFixed - coveredFixed;
-  /* Tech fee and E&O stay with the advisor at Rossby; other current variable costs drop off */
-  const advisorKeeps  = techFee + eoCost;
+  /* E&O stays with the advisor at Rossby; other current variable costs drop off */
+  const advisorKeeps  = eoCost;
   const rossbyGP      = totalRev - (rossbyPricing + rossbyFixed + advisorKeeps);
   const rossbyUplift  = totalCost - (rossbyPricing + rossbyFixed + advisorKeeps);
   const pctIncrease   = grossProfit === 0 ? 0 : rossbyUplift / grossProfit;
@@ -1457,34 +1282,29 @@ function recalc() {
   setText('pricing_base', fmt(baseFee));
   document.getElementById('pricing_negotiated').hidden = accounts < ROSSBY_PRICING.negotiatedFrom;
   setText('pricing_accts_count', accounts.toLocaleString('en-US'));
-  setText('pricing_per_acct', rRate.toFixed(2));
+  setText('pricing_per_acct', avgRate.toFixed(2));
   setText('pricing_accts_total', fmt(perAcctAnnual));
   setText('pricing_advisors_count', additional.toLocaleString('en-US'));
   setText('pricing_advisor_fee', advisorRate.toLocaleString('en-US'));
   setText('pricing_advisors_total', fmt(advisorPortion));
   setText('pricing_grand_total', fmt(rossbyPricing));
 
-  /* Deltas */
-  setDelta('profitDelta', rossbyUplift, (rossbyUplift >= 0 ? '+' : '') + fmt(rossbyUplift));
-  /* Payout equivalent: the payout at the current firm that would produce the
-     same gross profit as Rossby, holding every other current cost constant.
-     Solves GP(p) = rossbyGP, where GP(p) = GDC*p - AUM*bps - tech - E&O - added costs - fixed. */
-  setText('out_payout', fmtPct(effectivePayout));
-  if (gdc <= 0) {
-    setText('ros_payoutEq', 'N/A');
-    setDelta('payoutEqDelta', 0, 'N/A');
-  } else {
-    const payoutEq = (platformCost + techFee + eoCost + customTotal + totalFixed + rossbyGP) / gdc;
-    setText('ros_payoutEq', fmtPct(payoutEq));
-    const eqDiff = (payoutEq - effectivePayout) * 100;
-    setDelta('payoutEqDelta', eqDiff, (eqDiff >= 0 ? '+' : '') + eqDiff.toFixed(1) + ' pts vs. today');
-  }
+  /* Est. Gross Difference: extra gross profit per year, and the change in the share
+     of revenue kept as profit (percentage points) */
+  setText('out_payout', fmtPct(payout));
+  setText('ros_netDiff', (rossbyUplift >= 0 ? '+' : '') + fmt(rossbyUplift));
+  document.getElementById('ros_netDiff').className = 'met-val ' + (rossbyUplift >= 0 ? 'pos' : 'neg');
   const pctDiff = (rossbyNetPct - netPct) * 100;
-  setDelta('netPctDelta', pctDiff, (pctDiff >= 0 ? '+' : '') + pctDiff.toFixed(1) + ' pts');
+  const pts = Math.abs(pctDiff).toFixed(1);
+  setDelta('netPctDelta', pctDiff, (pctDiff >= 0 ? '+' : '\u2212') + pts + ' pts');
+  setText('netDiffNote', totalRev > 0
+    ? 'You keep ' + fmtPct(rossbyNetPct) + ' of your revenue as profit with Rossby, vs. ' + fmtPct(netPct) + ' today: ' + pts + ' cents ' + (pctDiff >= 0 ? 'more' : 'less') + ' of every dollar you bring in.'
+    : '');
 
 
   /* Uplift hero */
-  setText('upliftAmount', (rossbyUplift >= 0 ? '+' : '') + fmt(rossbyUplift));
+  setText('upliftEyebrow', rossbyUplift >= 0 ? 'Annual Savings with Rossby' : 'Additional Annual Cost with Rossby');
+  setText('upliftAmount', fmt(Math.abs(rossbyUplift)));
   const heroEl = document.getElementById('resultsHero');
   heroEl.className = 'results-hero' + (rossbyUplift < 0 ? ' negative' : '');
 
@@ -1504,13 +1324,6 @@ function recalc() {
     setText('upliftSub', 'Current structure is ' + fmtPct(Math.abs(pctIncrease)) + ' more profitable');
   }
   setText('firmNameDisplay', 'Analysis for ' + (document.getElementById('firmName').value || 'Your Firm'));
-
-  /* Detail section */
-  setText('det_baseVar', fmt(vcdTotal));
-  setText('det_totalVar', fmt(totalVarCosts));
-  setText('det_fixed', fmt(totalFixed));
-  setText('det_contrib', fmt(contAfterVar));
-  setText('det_totalCost', fmt(totalCost));
 
   /* ── Chart ── */
   drawChart(grossProfit, rossbyGP);
@@ -1540,22 +1353,13 @@ function drawChart(currentProfit, rossbyProfit) {
 
 /* ── Reset ── */
 function resetAll() {
-  const mode = document.body.dataset.mode || 'hybrid';
   const d = {
     firmName:'Sample Firm', gdc:650000, payout:90, accounts:250, bps:15,
     techFee:1300, eoCost:2500, assets:85000000, licensedPeople:1,
-    mix_comm:10, mix_adv:80, mix_fp:0, mix_misc:0, mix_ins:10,
-    fc_planning:5000, fc_crm:4000, fc_rent:18000, fc_assistant:30000,
-    fc_marketing:10000, fc_compliance:40000, fc_risk:5000, fc_other:0,
-    fc_registration:800, fc_iar:200, fc_archiving:7500, fc_cyber:6000, fc_portfolio:20000, fc_billing:3000, fc_esign:1000, fc_research:0, fc_cyberins:1500, fc_bond:500, fc_gl:0, fc_legal:0, fc_accounting:0, fc_audit:0, fc_payroll:0, fc_website:0, fc_mktreview:0
+    fc_rent:18000, fc_assistant:30000, fc_crm:4000, fc_planning:5000, fc_risk:5000,
+    fc_marketing:10000, fc_other:0,
+    fc_compliance:0, fc_registration:0, fc_archiving:0, fc_portfolio:0, fc_billing:0, fc_esign:0
   };
-  if (mode === 'ria') {
-    d.gdc = 950000;
-    Object.assign(d, MODE_DEFAULTS.ria);
-  }
-  /* Reset the other tab too, so it opens on its own sample */
-  const other = (mode === 'ria') ? 'hybrid' : 'ria';
-  modeState[other] = Object.assign({ gdc: other === 'ria' ? 950000 : 650000 }, MODE_DEFAULTS[other]);
   customCosts = [];
   renderCustomCosts();
   customFixed = [];
@@ -1571,16 +1375,6 @@ function resetAll() {
   });
   recalc();
   window.scrollTo({ top: 0, behavior: 'smooth' });
-}
-
-/* ── Input validation: clamp on blur ── */
-function clampInput(input) {
-  const val = parseFloat(input.value);
-  if (isNaN(val)) return;
-  const min = parseFloat(input.min);
-  const max = parseFloat(input.max);
-  if (!isNaN(min) && val < min) input.value = min;
-  if (!isNaN(max) && val > max) input.value = max;
 }
 
 /* ── Init ── */
@@ -1626,18 +1420,11 @@ function escAttr(str) {
   return String(str).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
 }
 function renderCustomCosts() {
-  const mode = document.body.dataset.mode || 'hybrid';
-  const keys = (mode === 'ria') ? RIA_KEYS : LINE_KEYS;
   const box = document.getElementById('vc_custom');
   box.innerHTML = customCosts.map(function(c) {
     const typeOpts = Object.keys(VC_TYPES).map(function(t) {
       return '<option value="' + t + '"' + (t === c.type ? ' selected' : '') + '>' + VC_TYPES[t].label + '</option>';
     }).join('');
-    const line = (c.line !== 'all' && keys.indexOf(c.line) === -1) ? 'all' : c.line;
-    const lineOpts = '<option value="all"' + (line === 'all' ? ' selected' : '') + '>All lines (by revenue)</option>' +
-      keys.map(function(k) {
-        return '<option value="' + k + '"' + (k === line ? ' selected' : '') + '>' + LINE_NAMES[k] + '</option>';
-      }).join('');
     return '<div class="vc-custom" data-id="' + c.id + '">' +
       '<div class="vc-custom-top">' +
         '<input type="text" class="vc-name" value="' + escAttr(c.name) + '" placeholder="Name, e.g. BlackDiamond" aria-label="Cost name">' +
@@ -1649,7 +1436,6 @@ function renderCustomCosts() {
         '<label>Rate<input type="text" inputmode="decimal" class="vc-rate" data-type="' + VC_TYPES[c.type].rateType + '" data-raw="' + c.rate + '" min="0"' +
           (c.type === 'pct' ? ' max="100"' : '') + '></label>' +
         '<label' + (c.type === 'trade' ? '' : ' hidden') + '>Trades / yr<input type="text" inputmode="numeric" class="vc-trades" data-type="num" data-raw="' + c.trades + '" min="0"></label>' +
-        '<label class="vc-line-wrap">Applies to<select class="vc-line">' + lineOpts + '</select></label>' +
       '</div>' +
     '</div>';
   }).join('');
@@ -1672,11 +1458,9 @@ function renderCustomCosts() {
     row.querySelector('.vc-type').addEventListener('change', function(e) {
       c.type = e.target.value;
       c.rate = 0;
-      c.line = VC_TYPES[c.type].defaultLine;
       renderCustomCosts();
       recalc();
     });
-    row.querySelector('.vc-line').addEventListener('change', function(e) { c.line = e.target.value; recalc(); });
     row.querySelector('.vc-remove').addEventListener('click', function() {
       customCosts = customCosts.filter(function(x) { return x !== c; });
       renderCustomCosts();
@@ -1717,7 +1501,7 @@ document.getElementById('fc_addBtn').addEventListener('click', function() {
   if (rows.length) rows[rows.length - 1].focus();
 });
 document.getElementById('vc_addBtn').addEventListener('click', function() {
-  customCosts.push({ id: ++customCostSeq, name: '', type: 'bps', rate: 0, trades: 0, line: VC_TYPES.bps.defaultLine });
+  customCosts.push({ id: ++customCostSeq, name: '', type: 'bps', rate: 0, trades: 0 });
   renderCustomCosts();
   recalc();
   const rows = document.querySelectorAll('#vc_custom .vc-name');
@@ -1728,89 +1512,6 @@ document.getElementById('vc_addBtn').addEventListener('click', function() {
 document.querySelectorAll('input[type="text"]:not([data-raw])').forEach(function(input) {
   input.addEventListener('input', recalc);
 });
-
-/* ══════════════════════════════════════════
-   MODE TOGGLE (Hybrid <-> RIA-Only)
-   ══════════════════════════════════════════ */
-const MODE_LABELS = {
-  hybrid: {
-    eyebrow: 'Advisor Calculator',
-    gdcLabel: 'Gross Dealer Concession (GDC)',
-    gdcHint: 'Annual GDC in dollars',
-    mixCardHead: 'What % of GDC comes from each line?',
-    mixPctHeader: '% of GDC'
-  },
-  ria: {
-    eyebrow: 'RIA Calculator',
-    gdcLabel: 'Annual Revenue',
-    gdcHint: 'Total annual advisory & insurance revenue ($)',
-    mixCardHead: 'What % of revenue comes from each line?',
-    mixPctHeader: '% of Revenue'
-  }
-};
-
-function applyModeLabels(mode) {
-  const L = MODE_LABELS[mode] || MODE_LABELS.hybrid;
-  setText('gdcLabel', L.gdcLabel);
-  setText('gdcHint', L.gdcHint);
-  setText('mixCardHead', L.mixCardHead);
-  setText('mixPctHeader', L.mixPctHeader);
-  var eyebrow = document.querySelector('.brand-text .brand-eyebrow');
-  if (eyebrow) eyebrow.textContent = L.eyebrow;
-}
-
-/* Each tab keeps its own revenue, payout and revenue mix, so editing or
-   resetting one tab never changes the other. A tab's first visit starts
-   from its defaults and carries over the current revenue. */
-const MODE_FIELDS = ['gdc','payout','mix_comm','mix_adv','mix_fp','mix_misc','mix_ins'];
-const MODE_DEFAULTS = {
-  hybrid: { payout: 90,  mix_comm: 10, mix_adv: 80, mix_fp: 0,  mix_misc: 0, mix_ins: 10 },
-  ria:    { payout: 100, mix_comm: 0,  mix_adv: 70, mix_fp: 30, mix_misc: 0, mix_ins: 0 }
-};
-const modeState = { hybrid: null, ria: null };
-function readModeFields() {
-  const out = {};
-  MODE_FIELDS.forEach(function(id) { out[id] = parseFloat(document.getElementById(id).dataset.raw) || 0; });
-  return out;
-}
-function writeModeFields(vals) {
-  Object.keys(vals).forEach(function(id) {
-    const el = document.getElementById(id);
-    el.dataset.raw = vals[id];
-    el.value = fmtField(el);
-  });
-}
-function setMode(newMode) {
-  if (newMode !== 'hybrid' && newMode !== 'ria') return;
-  const prev = document.body.dataset.mode || 'hybrid';
-  if (prev !== newMode) {
-    modeState[prev] = readModeFields();
-    writeModeFields(modeState[newMode] || MODE_DEFAULTS[newMode]);
-  }
-  document.body.dataset.mode = newMode;
-  try { localStorage.setItem('calc.mode', newMode); } catch (e) {}
-
-  document.querySelectorAll('.mode-tab').forEach(function(btn) {
-    var active = btn.dataset.mode === newMode;
-    btn.classList.toggle('active', active);
-    btn.setAttribute('aria-selected', active ? 'true' : 'false');
-  });
-  applyModeLabels(newMode);
-  renderCustomCosts();
-  recalc();
-}
-
-document.querySelectorAll('.mode-tab').forEach(function(btn) {
-  btn.addEventListener('click', function() { setMode(btn.dataset.mode); });
-});
-
-/* Restore last-used mode on load */
-(function initMode() {
-  let saved = 'hybrid';
-  try { saved = localStorage.getItem('calc.mode') || 'hybrid'; } catch (e) {}
-  if (saved === 'ria') setMode('ria');
-  else applyModeLabels('hybrid');
-})();
 
 recalc();
 </script>
