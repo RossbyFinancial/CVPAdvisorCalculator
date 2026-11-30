@@ -561,6 +561,9 @@
   .fc-custom-row input.fc-name { width: 100%; min-width: 0; text-align: left; }
   .fc-custom-row { grid-template-columns: 1fr auto auto; gap: 10px; }
   .fc-covered-row { border-bottom: none; }
+  .ria-check { display: flex; align-items: center; gap: 6px; margin-top: 4px; font-size: 0.75rem; color: var(--ink-2); cursor: pointer; }
+  .ria-check input { width: auto; margin: 0; accent-color: var(--brand-purple); }
+  #payout:disabled { opacity: 0.6; }
   .sub-head { margin-top: 18px; font-size: 0.78rem; font-weight: 700; color: var(--ink-1); }
   .pricing-note {
     font-size: 0.74rem;
@@ -885,7 +888,7 @@
             <div style="text-align:right;">Per Year</div>
           </div>
           <div class="gt-row vc-grid">
-            <div>Payout rate<span class="fr-hint">Use 100% if you run your own RIA</span></div>
+            <div>Payout rate<label class="ria-check no-print"><input type="checkbox" id="ownRia"> I run my own RIA</label></div>
             <input type="text" inputmode="decimal" id="payout" data-raw="90" data-type="pct" value="90%" min="0" max="100" aria-label="Payout rate">
             <div class="cv" id="vc_keep"></div>
           </div>
@@ -1029,8 +1032,8 @@
               <div class="pricing-label">Annual total</div>
               <div class="pricing-value" id="pricing_grand_total">$46,750</div>
             </div>
-            <p class="pricing-note">Data charges per account per month, graduated: first 100 accounts $8.00 &middot; accounts 101&ndash;500 $6.75 &middot; 501&ndash;1,300 $5.50 &middot; 1,301+ negotiated. Each rate applies only to the accounts in its band. Additional advisors: $7,500 each (offices of 2&ndash;3 people), $6,000 each from 4 people.</p>
-            <p class="pricing-note pricing-note-strong" id="pricing_negotiated" hidden>Pricing for 1,301+ accounts is negotiated. This estimate uses $5.00 for accounts above 1,300.</p>
+            <p class="pricing-note" id="pricing_rates_note"></p>
+            <p class="pricing-note pricing-note-strong" id="pricing_negotiated" hidden></p>
           </div>
           <div class="pricing-col pricing-coverage">
             <h4>What's included</h4>
@@ -1122,6 +1125,30 @@ const ROSSBY_PRICING = {
     { from: 4, rate: 6000 }
   ]
 };
+
+/* Rate note text, built from ROSSBY_PRICING so it can't drift from the math */
+function pricingNotes() {
+  const P = ROSSBY_PRICING;
+  const money = n => '$' + n.toLocaleString('en-US', { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 });
+  const rate = n => '$' + n.toFixed(2);
+  const num = n => n.toLocaleString('en-US');
+  const bands = P.dataCharges.map((b, i) => {
+    const next = P.dataCharges[i + 1];
+    if (!next) return num(b.from) + '+ ' + (b.from >= P.negotiatedFrom ? 'negotiated' : rate(b.rate));
+    return (i === 0 ? 'first ' + num(next.from - 1) + ' accounts' : 'accounts ' + num(b.from) + '\u2013' + num(next.from - 1)) + ' ' + rate(b.rate);
+  });
+  const fees = P.additionalPersonFees.map((f, i) => {
+    const next = P.additionalPersonFees[i + 1];
+    return money(f.rate) + ' each ' + (next ? '(offices of up to ' + (next.from - 1) + ' people)' : 'from ' + f.from + ' people');
+  });
+  const top = P.dataCharges[P.dataCharges.length - 1];
+  return {
+    rates: 'Data charges per account per month, graduated: ' + bands.join(' \u00b7 ') +
+      '. Each rate applies only to the accounts in its band. Additional advisors: ' + fees.join(', ') + '.',
+    negotiated: 'Pricing for ' + num(P.negotiatedFrom) + '+ accounts is negotiated. This estimate uses ' +
+      rate(top.rate) + ' for accounts above ' + num(P.negotiatedFrom - 1) + '.'
+  };
+}
 
 function tierRate(tiers, n) {
   let rate = tiers[0].rate;
@@ -1280,6 +1307,9 @@ function recalc() {
 
   /* Rossby Pricing — Explained card */
   setText('pricing_base', fmt(baseFee));
+  const notes = pricingNotes();
+  setText('pricing_rates_note', notes.rates);
+  setText('pricing_negotiated', notes.negotiated);
   document.getElementById('pricing_negotiated').hidden = accounts < ROSSBY_PRICING.negotiatedFrom;
   setText('pricing_accts_count', accounts.toLocaleString('en-US'));
   setText('pricing_per_acct', avgRate.toFixed(2));
@@ -1360,6 +1390,8 @@ function resetAll() {
     fc_marketing:10000, fc_other:0,
     fc_compliance:0, fc_registration:0, fc_archiving:0, fc_portfolio:0, fc_billing:0, fc_esign:0
   };
+  document.getElementById('ownRia').checked = false;
+  document.getElementById('payout').disabled = false;
   customCosts = [];
   renderCustomCosts();
   customFixed = [];
@@ -1507,6 +1539,24 @@ document.getElementById('vc_addBtn').addEventListener('click', function() {
   const rows = document.querySelectorAll('#vc_custom .vc-name');
   if (rows.length) rows[rows.length - 1].focus();
 });
+
+/* "I run my own RIA": no broker-dealer payout, so payout is 100% and locked.
+   Unchecking restores the payout the advisor had before. */
+let payoutBeforeRia = 90;
+function applyOwnRia() {
+  const box = document.getElementById('ownRia');
+  const el = document.getElementById('payout');
+  if (box.checked) {
+    if (!el.disabled) payoutBeforeRia = parseFloat(el.dataset.raw) || 0;
+    el.dataset.raw = 100;
+  } else if (el.disabled) {
+    el.dataset.raw = payoutBeforeRia;
+  }
+  el.disabled = box.checked;
+  el.value = fmtField(el);
+  recalc();
+}
+document.getElementById('ownRia').addEventListener('change', applyOwnRia);
 
 /* Plain text inputs (firm name) */
 document.querySelectorAll('input[type="text"]:not([data-raw])').forEach(function(input) {
