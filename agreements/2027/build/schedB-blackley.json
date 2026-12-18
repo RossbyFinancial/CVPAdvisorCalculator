@@ -1,0 +1,21 @@
+{
+  "rep": "Scott A. Blackley",
+  "address": "510 Hwy 3 N, League City, TX 77573",
+  "sample": "FILLED PREVIEW – SCOTT A. BLACKLEY",
+  "schedB": {
+    "discount": {
+      "applies": "data",
+      "pct": "38",
+      "from": "January 1, 2027",
+      "noEnd": true,
+      "cond": "Applies to Data Usage only, incl. accounts added after the effective date.",
+      "cond2": "Base Access Fee is not discounted; it is fixed as set out in line 1 below."
+    },
+    "other": [
+      "Base Access Fee fixed at $15,000/yr. Accounts and licensed persons reviewed twice a year.",
+      "Changes to Schedule A costs need 30 days' notice and Representative's written agreement.",
+      "Notwithstanding §6, compensation is 100% of advisory fees; Rossby bills Schedule A fees.",
+      "Representative keeps own E&O, gives proof of coverage; E&O not included in Schedule A."
+    ]
+  }
+}
