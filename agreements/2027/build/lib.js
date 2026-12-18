@@ -158,7 +158,7 @@ function tag(type, signer, { opt = false, widthPt = 0, size = 20, bg = C.cream, 
 const uw = (n) => n * 0.556 * 9.5;   // width in pt of n underscores at 9.5pt
 const lab = (t) => r(t, { bold: true, color: C.navy });
 const blankR = (n) => r('_'.repeat(n), { color: C.muted });
-const box = (t, on = false, tagIt = true) => [TAGS && tagIt ? tag('c', 0, { opt: true, size: 22 }) : r((on ? '☒' : BOX) + ' ', { size: 22, color: C.purple }), r(' ' + t + '     ', on ? { bold: true, color: C.navy } : {})];
+const box = (t, on = false, tagIt = true) => [TAGS && tagIt && !on ? tag('c', 0, { opt: true, size: 22 }) : r((on ? '☒' : BOX) + ' ', { size: 22, color: C.purple }), r(' ' + t + '     ', on ? { bold: true, color: C.navy } : {})];
 const radio = (t, on = false) => box(t, on, false); // radio groups: Box tags can't make radios, keep glyph as a guide
 const fill = (v, n) => (v ? [r('  ' + v + '  ', { underline: {}, bold: true, color: C.navy })]
   : TAGS ? [tag('t', 0, { opt: true, widthPt: uw(n), line: true })] : [blankR(n)]);
@@ -166,14 +166,14 @@ const ck = (on) => r((on ? '☒' : BOX) + ' ', { size: 22, color: C.purple }); /
 const line = (v, n) => (v ? [r(v)] : TAGS ? [tag('t', 0, { opt: true, widthPt: uw(n), line: true })] : [blankR(n)]);
 const sigBlank = (type, signer, n, bg = C.white) => (TAGS ? tag(type, signer, { widthPt: uw(n), bg, line: true }) : blankR(n));
 
-function naHeaderRow(num, label) {
+function naHeaderRow(num, label, na = false) {
   return new TableRow({ cantSplit: true, children: [
     cell([new Paragraph({ spacing: { after: 0 }, children: [
       r(num + '   ', { bold: true, size: 20, color: C.gold }),
       r(label, { bold: true, size: 21, color: C.purple, allCaps: true, characterSpacing: 20 }),
     ] })], { width: COLS[0], margins: { top: 200, bottom: 80, left: 260, right: 120 } }),
     cell([new Paragraph({ alignment: AlignmentType.RIGHT, spacing: { after: 0 }, children: [
-      TAGS ? tag('c', 0, { opt: true, size: 22 }) : r(BOX + ' ', { size: 22, color: C.purple }), r(' N/A', { size: 16, color: C.muted, bold: true, characterSpacing: 10 }),
+      TAGS && !na ? tag('c', 0, { opt: true, size: 22 }) : r((na ? '☒' : BOX) + ' ', { size: 22, color: C.purple }), r(' N/A', { size: 16, color: C.muted, bold: true, characterSpacing: 10 }),
     ] })], { width: COLS[1], margins: { top: 200, bottom: 80, left: 120, right: 260 } }),
   ] });
 }
@@ -205,7 +205,7 @@ function scheduleB(pb = false, d = {}) {
     ]),
     gap(),
     card([
-      naHeaderRow('02', 'DBA Responsibility'),
+      naHeaderRow('02', 'DBA Responsibility', !!d.dbaNA),
       fieldRow([lab('DBA:  '), ...fill(d.dba, 40), lab('     DBA Lead:  '), ...fill(d.dbaLead, 26)]),
       textRow([
         [r('The DBA named above and Representative are jointly and severally responsible for all fees set out in Schedule A. Rossby will invoice the DBA, and the rights of offset and lien in Section 6 apply to amounts payable to the DBA or to Representative.')],
