@@ -5,7 +5,7 @@
   "schedB": {
     "discount": {
       "applies": "data",
-      "pct": "38",
+      "pct": "30",
       "from": "January 1, 2027",
       "noEnd": true,
       "cond": "Applies to Data Usage only, incl. accounts added after the effective date.",
