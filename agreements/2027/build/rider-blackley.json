@@ -1,0 +1,36 @@
+{
+  "rep": "Scott A. Blackley",
+  "firm": "Trucess",
+  "intro": "This Schedule B-1 is part of Schedule B to the Investment Adviser Representative Service Agreement (Ver. 1.1.27) between Rossby Financial, L.L.C. and Representative. Where it conflicts with Schedule A or Section 6, this Schedule B-1 controls. All other terms of the Agreement apply in full.",
+  "sections": [
+    {
+      "label": "Pricing",
+      "price": "$15,000",
+      "unit": "base access fee / year",
+      "paras": [
+        "Base Access Fee. Representative's Base Access Fee is fixed at $15,000 per year.",
+        "Data Usage. Data Usage is billed at the graduated rates in Schedule A less a 38% discount, effective January 1, 2027, with no end date. The discount applies to all accounts, including accounts added after the effective date.",
+        "Review of counts. Rossby will review Representative's account count and number of licensed persons twice a year, and fees will be recalculated on those counts at the rates above.",
+        "Changes to stated costs. Rossby will give Representative thirty (30) days' written notice of any change to the stated costs in Schedule A, and no such change will apply to Representative without Representative's written agreement."
+      ]
+    },
+    {
+      "label": "Compensation",
+      "paras": [
+        "Notwithstanding Section 6, Representative's compensation is 100% of the advisory fees earned for investment advisory services to Representative's clients. Rossby will continue to bill Representative the fees set out in Schedule A, as adjusted by this Schedule B-1, for the services, supervision and support Rossby provides to Representative's practice."
+      ]
+    },
+    {
+      "label": "Marketing and Social Media",
+      "paras": [
+        "Section 4(l) shall be applied in accordance with Rossby's compliance policies and procedures, as amended from time to time, including their provisions for post-publication review of social media."
+      ]
+    },
+    {
+      "label": "Errors and Omissions Insurance",
+      "paras": [
+        "Representative maintains Representative's own errors and omissions insurance and will provide proof of coverage as required by Rossby's compliance procedures. E&O coverage is not included in the fees in Schedule A."
+      ]
+    }
+  ]
+}
