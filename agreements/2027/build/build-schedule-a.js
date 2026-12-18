@@ -160,7 +160,7 @@ const doc = new Document({
     headers: { default: new Header({ children: [ new Paragraph({ alignment: AlignmentType.CENTER, children: [
       new ImageRun({ type: 'png', data: fs.readFileSync(LOGO), transformation: { width: 120, height: 47 } }) ] }) ] }) },
     footers: { default: new Footer({ children: [ new Paragraph({ children: [
-      r('Ver. 1.1.27', { size: 16, color: C.muted }) ] }) ] }) },
+      r('Ver. 1.1.27a', { size: 16, color: C.muted }) ] }) ] }) },
     children,
   }],
 });

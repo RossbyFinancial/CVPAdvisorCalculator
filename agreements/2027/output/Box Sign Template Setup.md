@@ -1,8 +1,8 @@
-# IAR Agreement 1.1.27: Box Sign template setup (v2)
+# IAR Agreement 1.1.27a: Box Sign template setup (v2)
 
 **Files**
-- `IAR Agreement 1.1.27 - Box Sign Template.pdf`: upload this one to Box Sign.
-- `IAR Agreement 1.1.27 - Box Sign Template.docx`: the same document, editable, with the same tags.
+- `IAR Agreement 1.1.27a - Box Sign Template.pdf`: upload this one to Box Sign.
+- `IAR Agreement 1.1.27a - Box Sign Template.docx`: the same document, editable, with the same tags.
 
 ## Two signers
 

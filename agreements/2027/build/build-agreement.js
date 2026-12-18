@@ -159,7 +159,7 @@ children.push(
 );
 
 const doc = new Document({
-  creator: 'Rossby Financial', title: 'Investment Adviser Representative Service Agreement — Ver. 1.1.27',
+  creator: 'Rossby Financial', title: 'Investment Adviser Representative Service Agreement — Ver. 1.1.27a',
   styles: { default: { document: { run: { font: FONT, size: 19, color: C.slate } } } },
   numbering: { config: [{ reference: 'disc', levels: [{ level: 0, format: LevelFormat.BULLET, text: '•',
     alignment: AlignmentType.LEFT, style: { paragraph: { indent: { left: 860, hanging: 300 } },
@@ -177,7 +177,7 @@ const doc = new Document({
       tabStops: [{ type: TabStopType.RIGHT, position: W }],
       border: { top: { style: BorderStyle.SINGLE, size: 4, color: C.line, space: 6 } },
       children: [
-        r('Ver. 1.1.27', { size: 16, color: C.muted }),
+        r('Ver. 1.1.27a', { size: 16, color: C.muted }),
         new TextRun({ font: FONT, size: 16, color: C.muted, children: ['\tPage ', PageNumber.CURRENT, ' of ', PageNumber.TOTAL_PAGES] }),
       ] })] }) },
     children,

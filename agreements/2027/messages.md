@@ -18,12 +18,12 @@ Replace [NAME] and [PHONE / EMAIL] before using any of these.
 > Thank you,
 > Rossby Financial, L.L.C.
 
-## 2. Existing advisors (what's new in 1.1.27)
-**Subject:** Rossby Financial – Updated IAR Agreement (Ver. 1.1.27) for your signature
+## 2. Existing advisors (what's new in 1.1.27a)
+**Subject:** Rossby Financial – Updated IAR Agreement (Ver. 1.1.27a) for your signature
 
 > Hello,
 >
-> Attached is your updated Rossby Financial Investment Adviser Representative Service Agreement (Ver. 1.1.27), effective January 1, 2027.
+> Attached is your updated Rossby Financial Investment Adviser Representative Service Agreement (Ver. 1.1.27a), effective January 1, 2027.
 >
 > What's new:
 > • Schedule A – Cost Sheet 2027: updated base, data usage and additional advisor fees.

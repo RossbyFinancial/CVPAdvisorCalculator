@@ -37,7 +37,7 @@ Body wording is otherwise verbatim from 1.1.26. The owner edits other wording th
   - Rossby disclaims **only** unbilled or under-billed fees, and keeps supervising for **overbilling and client harm**.
   - Schedule A fees are owed regardless.
 - **§7(a)(11):** the advisor indemnifies billing errors and omissions, including overbilling refunds.
-- **§4(l) marketing:** now follows Rossby's compliance policies and procedures then in effect (prior approval vs post-publication review), instead of prior approval for all marketing. Changed 12/18/2026 after Scott Blackley's review; the Box Sign field positions are unchanged.
+- **§4(l) marketing:** now follows Rossby's compliance policies and procedures then in effect (prior approval vs post-publication review), instead of prior approval for all marketing. Changed 12/18/2026 after Scott Blackley's review, released as **Ver. 1.1.27a** so it can be told apart from agreements already signed as 1.1.27 (which have the old prior-approval wording). Nothing else changed; the Box Sign field positions are the same.
 - **§15:** "Schedule A and Schedule B attached hereto are incorporated into and form part of this Agreement."
 - **Schedule A:** the clean-card Cost Sheet 2027, with three added sentences: graduated rates, the 4+ advisor rule, and card/ACH fees.
 - **Schedule B – Special Considerations:**
@@ -47,7 +47,7 @@ Body wording is otherwise verbatim from 1.1.26. The owner edits other wording th
   - Card 03 Other Considerations
   - Initials
 - **DBA signature page:** "By signing below, the DBA agrees to the obligations of the DBA set out in Section 6 and Schedule B." The card title "Signature of Representative" is kept as is.
-- **Layout:** 12 pages. Schedule A is page 10, Schedule B page 11, the DBA signature page 12. Footer "Ver. 1.1.27".
+- **Layout:** 12 pages. Schedule A is page 10, Schedule B page 11, the DBA signature page 12. Footer "Ver. 1.1.27a".
 - **Compliance counsel should review §6(g), §7(a)(11), the DBA terms and Schedule B before use.**
 
 ## Design system (used for the agreement, schedules and quote)
@@ -59,7 +59,7 @@ Body wording is otherwise verbatim from 1.1.26. The owner edits other wording th
   - Prices right-aligned in navy
 - **Logo:** `logos/rossby-lockup-black.png`, centered in the page header.
 
-## Box Sign template (`output/IAR Agreement 1.1.27 - Box Sign Template.*`)
+## Box Sign template (`output/IAR Agreement 1.1.27a - Box Sign Template.*`)
 - **Two signers only:** `0` is the **Sender** (Rossby), `1` is the **Placeholder** (the advisor, who signs both as Representative and for the DBA).
 - **Tag syntax** is `[[type|signer|r:0]]`:
   - `s` signature, `i` initials, `d` **date signed** (auto-filled by Box), `t` text, `c` checkbox
@@ -88,8 +88,8 @@ Body wording is otherwise verbatim from 1.1.26. The owner edits other wording th
 ## Rebuilding (from `agreements/2027/build/`)
 ```
 npm install docx      # if not already available
-node build-agreement.js "../output/IAR Agreement 1.1.27.docx" ../../../logos/rossby-lockup-black.png
-SIGN_TAGS=1 node build-agreement.js "../output/IAR Agreement 1.1.27 - Box Sign Template.docx" ../../../logos/rossby-lockup-black.png
+node build-agreement.js "../output/IAR Agreement 1.1.27a.docx" ../../../logos/rossby-lockup-black.png
+SIGN_TAGS=1 node build-agreement.js "../output/IAR Agreement 1.1.27a - Box Sign Template.docx" ../../../logos/rossby-lockup-black.png
 node build-schedule-a.js ../output/Schedule_A_Cost_Sheet_2027.docx ../../../logos/rossby-lockup-black.png
 ```
 - **Filled sample:** add a third argument pointing to a JSON file with `rep`, `dba`, `sample`, and `schedB.{dba, dbaLead, discount{applies,pct,from,noEnd,cond}, other[]}`.
