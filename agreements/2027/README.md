@@ -37,6 +37,7 @@ Body wording is otherwise verbatim from 1.1.26. The owner edits other wording th
   - Rossby disclaims **only** unbilled or under-billed fees, and keeps supervising for **overbilling and client harm**.
   - Schedule A fees are owed regardless.
 - **§7(a)(11):** the advisor indemnifies billing errors and omissions, including overbilling refunds.
+- **§4(l) marketing:** now follows Rossby's compliance policies and procedures then in effect (prior approval vs post-publication review), instead of prior approval for all marketing. Changed 12/18/2026 after Scott Blackley's review; the Box Sign field positions are unchanged.
 - **§15:** "Schedule A and Schedule B attached hereto are incorporated into and form part of this Agreement."
 - **Schedule A:** the clean-card Cost Sheet 2027, with three added sentences: graduated rates, the 4+ advisor rule, and card/ACH fees.
 - **Schedule B – Special Considerations:**
