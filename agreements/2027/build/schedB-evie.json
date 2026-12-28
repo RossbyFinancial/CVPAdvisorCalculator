@@ -1,0 +1,24 @@
+{
+  "rep": "Melissa B. Horton",
+  "address": "1401 Mercantile Lane, Suite 500-L, Upper Marlboro, MD 20774",
+  "dba": "EViE Financial Group",
+  "sample": "FILLED PREVIEW – MELISSA B. HORTON",
+  "schedB": {
+    "discount": {
+      "applies": "data",
+      "pct": "81",
+      "from": "January 1, 2027",
+      "noEnd": true,
+      "cond": "Applies to Data Usage only, incl. accounts added after the effective date.",
+      "cond2": "Base Access Fee is not discounted; it is fixed as set out in line 1 below."
+    },
+    "dba": "EViE Financial Group",
+    "dbaLead": "Melissa B. Horton",
+    "other": [
+      "Base Access Fee fixed at $22,500/yr. Accounts and licensed persons reviewed twice a year.",
+      "Notwithstanding §6, compensation is 100% of advisory fees received; Rossby bills Sch. A fees.",
+      "Representative keeps own E&O, gives proof of coverage; E&O not included in Schedule A.",
+      "Replaces the Early Adoption Promotional Offer signed March 6, 2024 in full."
+    ]
+  }
+}
