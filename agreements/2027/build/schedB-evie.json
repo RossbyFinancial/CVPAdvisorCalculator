@@ -6,10 +6,10 @@
   "schedB": {
     "discount": {
       "applies": "data",
-      "pct": "81",
+      "pct": "72",
       "from": "January 1, 2027",
       "noEnd": true,
-      "cond": "Applies to Data Usage only, incl. accounts added after the effective date.",
+      "cond": "Data Usage is billed only on accounts above 150, incl. accounts added later.",
       "cond2": "Base Access Fee is not discounted; it is fixed as set out in line 1 below."
     },
     "dba": "EViE Financial Group",
